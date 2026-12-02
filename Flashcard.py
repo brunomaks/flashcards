@@ -1,4 +1,4 @@
-from fsrs import Card, State
+from fsrs import Card, State, ReviewLog
 from Word import Word
 import json
 import datetime
@@ -7,6 +7,12 @@ class Flashcard(Word, Card):
     def __init__(self, dict_form, level, freq, trans=None, pos=None, **card_kwargs):
         Word.__init__(self, dict_form, level, freq, trans, pos)
         Card.__init__(self, **card_kwargs)
+        self.review_logs = []
+
+    def review(self, scheduler, rating):
+        new_card, log = scheduler.review_card(self, rating)
+        new_card.review_logs = self.review_logs + [log]
+        return new_card
 
     def serialize(self):
         return json.dumps(
