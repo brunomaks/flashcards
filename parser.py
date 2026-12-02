@@ -118,7 +118,9 @@ if __name__ == "__main__":
 
         if dict_entry:
             translation, translation_pos = dict_entry
-            if svalex_to_folkets(word.pos) == translation_pos:
+            if svalex_to_folkets(word.pos) == str(translation_pos):
+                # sometimes translation has &#39; instead of '
+                translation = str(translation).replace("&#39;", "'")
                 word.trans = translation
             else:
                 pos_mismatches += 1
@@ -191,9 +193,3 @@ if __name__ == "__main__":
     print(f"Valid words left in total: {len(words)}")
 
     utils.serialize(words, "words.tsv")
-
-    new_words = utils.deserialize("words.tsv")
-    for word in new_words:
-        print(word)
-
-    print(len(new_words))
